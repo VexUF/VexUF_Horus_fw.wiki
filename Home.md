@@ -17,4 +17,6 @@ Welcome to the VexUF_Horus_fw wiki!
     * [[SD Card overview]]
     * [[SD Card Detection and Error Handling]]
     * [[Mounting the card to FS]]
-    * [[FS Directories hierarchy]] 
+    * [[FS Directories hierarchy]]
+* CLI: Command Line Interface
+    * [[CLI: Command Line Interface Overview]]
