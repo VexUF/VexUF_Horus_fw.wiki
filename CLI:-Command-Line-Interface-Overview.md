@@ -1,6 +1,7 @@
 # _VexUF:Horus_ CLI Command Guide
 
-This guide provides an overview of all available commands in the _VexUF:Horus_ CLI, including usage examples and explanations. At the end, a technical section explains how the CLI processes and parses user inputs.
+This guide provides an overview of all available commands in the _VexUF:Horus_ CLI, including usage examples and explanations.
+For the [[CLI: Command Line Interface - Technical aspects]], please follow the link. 
 
 ## Command Overview
 
