@@ -17,6 +17,7 @@ Get information about your _VexUF:Horus_.
      Config Status       : Configured
      Config Version      : 2
      Config Count        : 8
+
    Ok!
    VexUF:Horus> 
    ```
@@ -32,6 +33,7 @@ Get information about your _VexUF:Horus_.
    0290:   7674 7032 6371 6B6C 7378 6E75 386D 777A 6A64 7266 7336 6865 6261 7A76 716C 6B70 
    02A0:   7A6E 6F72 6A75 7774 6664 3567 7969 786F 7771 6337 6B66 7068 6376 7A61 6E73 0000
    ....
+
   Ok!
   VexUF:Horus> 
   ```
@@ -44,6 +46,7 @@ Manage date and time settings.
   ```sh
   VexUF:Horus> time 
   Date/Time: 09/03/2024 11:23:24
+
   Ok!
   VexUF:Horus> 
   ```
@@ -53,6 +56,7 @@ Manage date and time settings.
   ```sh
   VexUF:Horus> time 9/03/2024 11:24:00 
   Date and Time set...
+
   Ok!
   VexUF:Horus> 
   ```
@@ -69,6 +73,7 @@ You can get the temperature of each of those modules separately, or get all the 
   Temperature (CPU): 36.01C (96.81F)
   Temperature (Internal): 29.24C (84.64F) - Humidity: 37.91%
   Temperature (External): not configured
+
   Ok!
   VexUF:Horus> temperature cpu  
   Temperature (CPU): 36.21C (97.18F)
@@ -94,6 +99,7 @@ VexUF:Horus has an on-board [[Buzzer]] (90db) that can be set to go off in condi
   ```sh
   VexUF:Horus> buzzer              
   Buzzer is Enabled start beep is Disabled. beep on error Enabled.
+
   Ok!
   VexUF:Horus> 
   ```
@@ -104,9 +110,11 @@ VexUF:Horus has an on-board [[Buzzer]] (90db) that can be set to go off in condi
   ```sh
   VexUF:Horus> buzzer enable 
   Buzzer Enabled
+
   Ok!
   VexUF:Horus> buzzer disable 
   Buzzer Disabled
+
   Ok!
   VexUF:Horus> 
   ```
@@ -117,9 +125,11 @@ VexUF:Horus has an on-board [[Buzzer]] (90db) that can be set to go off in condi
   ```sh
   VexUF:Horus> buzzer start beep on 
   Buzzer start beep Enabled
+
   Ok!
   VexUF:Horus> buzzer start beep off 
   Buzzer start beep Disabled
+
   Ok!
   VexUF:Horus> 
   ```
@@ -130,9 +140,11 @@ VexUF:Horus has an on-board [[Buzzer]] (90db) that can be set to go off in condi
   ```sh
   VexUF:Horus> buzzer error on 
   Buzzer start beep Enabled
+
   Ok!
   VexUF:Horus> buzzer error off 
   Buzzer start beep Disabled
+
   Ok!
   VexUF:Horus> 
   ```
@@ -147,12 +159,14 @@ _VexUF:Horus_ has three [[AVs (Analog voltage sensors)]] (named AV 1, AV2, and A
   VexUF:Horus> av 
   AV1 is enabled, AV2 is enabled, AV3 is enabled.
   Provide an AV number (like `AV 1`) for more details.
+
   Ok!
   VexUF:Horus> av 1 
   AV1 is enabled with the following rules:
     Slow Rule Enabled. Min: 1, Max: 1000
     Fast Rule Enabled. Min: 0, Max: 0
     On Rule Enabled. Min: 0, Max: 0
+
   OK!
   VexUF:Horus>
   ```
@@ -170,33 +184,41 @@ _VexUF:Horus_ has three [[AVs (Analog voltage sensors)]] (named AV 1, AV2, and A
     VexUF:Horus> av 
   AV1 is enabled, AV2 is disabled, AV3 is enabled.
   Provide an AV number (like `AV 1`) for more details.
+
   Ok!
   VexUF:Horus> av 2 enable 
   AV2 is set to enabled.
+
   Ok!
   VexUF:Horus> av 2 
   AV2 is enabled with the following rules:
     Slow rule Disabled.
     Fast rule Disabled.
     On rule Disabled.
+
   Ok!
   VexUF:Horus> av 2 slow enable 
   AV2 SLOW rule enabled.
+
   Ok!
   VexUF:Horus> av 2 slow 1000 2000 
   AV2 SLOW rule set to Min: 1000, Max: 2000
+
   Ok!
   VexUF:Horus> av 2 fast enable 
   AV2 FAST rule enabled.
+
   Ok!
   VexUF:Horus> av 2 fast 2001 3000 
   AV2 FAST rule set to Min: 2001, Max: 3000
+
   Ok!
   VexUF:Horus> av 2
   AV2 is enabled with the following rules:
-  Slow Rule Enabled. Min: 1000, Max: 2000
-  Fast Rule Enabled. Min: 2001, Max: 3000
-  On Rule Disabled.
+    Slow Rule Enabled. Min: 1000, Max: 2000
+    Fast Rule Enabled. Min: 2001, Max: 3000
+    On Rule Disabled.
+
   Ok!
   VexUF:Horus>
   ```
@@ -212,12 +234,15 @@ _VexUF:Horus_ comes equipped with a serial interface to connect directly to a [[
   TNC is currently enabled, with the following configuration
     Callsign  : AL0Y
     Baud Rate : 9600
+
   Ok!
   VexUF:Horus> tnc disable 
   TNC disabled
+
   Ok!
   VexUF:Horus> tnc enable  
   TNC enabled
+
   Ok!
   VexUF:Horus>
   ```
@@ -230,13 +255,16 @@ _VexUF:Horus_ comes equipped with a serial interface to connect directly to a [[
   ```sh
   VexUF:Horus> tnc baud 
   Current Baud Rate: 115200
+
   Ok!
   VexUF:Horus> tnc baud 9600 
   Baud rate set to: 9600
+
   Ok!
   VexUF:Horus> tnc baud 100  
   Invalid baud rate.
   Allowed rates are: 300, 600, 1200, 4800, 9600, 19200, 57600, or 115200.
+
   No!
   VexUF:Horus>
   ```
@@ -249,12 +277,15 @@ _VexUF:Horus_ comes equipped with a serial interface to connect directly to a [[
   ```sh
   VexUF:Horus> tnc message 0                                                              
   Message 0: temperature at location xyz is higher than the 75f threshold
+
   Ok!
   VexUF:Horus> tnc message 1  
   Message 1: av1 voltage dropped below 12v.
+
   Ok!
   VexUF:Horus> tnc message 2 SD Card is full 
   Message 2 set to: sd card is full
+
   Ok!
   VexUF:Horus>
   ```
@@ -267,12 +298,15 @@ _VexUF:Horus_ comes equipped with a serial interface to connect directly to a [[
   ```sh
   VexUF:Horus> tnc path 0 
   Path 0: W2TTT
+
   Ok!
   VexUF:Horus> tnc path 1 
   Path 1: NJ2PC v N3UXK
+
   Ok!
   VexUF:Horus> tnc path 2 KD2MDV v W2TTT 
   Path 2 set to: KD2MDV v W2TTT
+
   Ok!
   VexUF:Horus> 
   ```
@@ -287,6 +321,7 @@ _VexUF:Horus_ also comes with a [[PWM (Pulse Width Modulation)]] module that can
   VexUF:Horus> pwm 
   PWM1: Enabled - Default value: 800 (80.0% Duty cycle).
   PWM2: Enabled - Default value: 0 (00.0% Duty Cycle).
+
   Ok!
   VexUF:Horus>
   ```
@@ -297,9 +332,11 @@ _VexUF:Horus_ also comes with a [[PWM (Pulse Width Modulation)]] module that can
   ```sh
   VexUF:Horus> pwm 1 enable 
   PWM1 is set to Enabled
+
   Ok!
   VexUF:Horus> pwm 2 disable 
   PWM2 is set to Disabled
+
   Ok!
   VexUF:Horus>
   ```
@@ -309,9 +346,11 @@ _VexUF:Horus_ also comes with a [[PWM (Pulse Width Modulation)]] module that can
   ```sh
   VexUF:Horus> pwm 1 value 400 
   PWM1 default value set to: 400
+
   Ok!
   VexUF:Horus> pwm 2 value 500 
   Error: PWM2 is disabled.
+
   No!
   VexUF:Horus>
   ```
@@ -324,6 +363,7 @@ To save the current configurations to the on-board memory and persist it after a
   ```sh
   VexUF:Horus> save 
   Configuration saved.
+
   Ok!
   VexUF:Horus>
   ```
@@ -343,6 +383,7 @@ To save the current configurations to the on-board memory and persist it after a
     - save
     - help
   Use 'help <command>' for more information.
+
   Ok!
   VexUF:Horus> help av 
   Help for 'av':
@@ -352,6 +393,12 @@ To save the current configurations to the on-board memory and persist it after a
     - Use 'AV <n> <enable|disable>' to enable or disable a specific AV.
     - Use 'AV <n> <slow|fast|on> <enable|disable>' to control LED blinking rules.
     - Use 'AV <n> <slow|fast|on> <min> <max>' to set min and max values for blinking rules.
+
   Ok!
   VexUF:Horus>
   ```
+
+### Command status:
+The CLI in _VexUF:Horus_ always returns a status of `OK!` or `NO!` after running any command. This is to convey whether a command has been successfully executed or not. 
+
+This can be useful when automatizing the communication with _VexUF:Horus using a software on a computer and the software needs to know if the command was successful or not.
