@@ -142,4 +142,220 @@ VexUF:Horus has an on-board [[Buzzer]] (90db) that can be set to go off in condi
   ```
 
 ### AV (Analog Voltages)
-_VexUF:Horus_ has three [[AVs (Analog voltage sensors)]] (named AV 1, AV2, and AV3), that when enabled, check the voltage of the power source connected to them (in a range of 0 to 30V). The read voltage can trigger a number of [[Triggers]], and can also set the status of the [[Indicators]] for such 
+_VexUF:Horus_ has three [[AVs (Analog voltage sensors)]] (named AV 1, AV2, and AV3), that when enabled, check the voltage of the power source connected to them (in a range of 0 to 30V). The read voltage can trigger a number of [[Triggers]], and can also set the status of the [[Indicators]] for such AV.
+
+- **Get the status of the AVs**:
+  
+  Use the command `AV` to get the status of all AVs. Or specify an AV number using `AV <n>` for detailed information about a given AV sensor.
+  ```sh
+  VexUF:Horus> av 
+  AV1 is enabled, AV2 is enabled, AV3 is enabled.
+  Provide an AV number (like `AV 1`) for more details.
+  Ok!
+  VexUF:Horus> av 1 
+  AV1 is enabled with the following rules:
+    Slow Rule Enabled. Min: 1, Max: 1000
+    Fast Rule Enabled. Min: 0, Max: 0
+    On Rule Enabled. Min: 0, Max: 0
+  OK!
+  VexUF:Horus>
+  ```
+
+- **AV Indicator rules**
+  
+  Each of the AVs has three rules that can be turned on or off. The rules are:
+  - SLOW: when the read voltage of the AV is between the rules `min` and `max` values, the indicator for such AV will be blinking slowly (once every second).
+  - FAST: when the read voltage of the AV is between the rules `min` and `max` values, the indicator for such AV will be blinking rapidly (once every tenth of a second).
+  - On: when the read voltage of the AV is between the rules `min` and `max` values, the indicator for such AV will be held on.
+
+  To enable a rule use the command `AV <n> <rule> <enable|disable>`. To set the range of a rule (once enabled), use the command `AV <n> <rule> <min> <max>`. Where as `<n>` is the AV number `1`, `2`, or `3`; `<rule>` is the rule name `SLOW`, `FAST`, or `ON`, and `<min>` and `<max>` are the minimum, and maximum values to trigger this rule.
+
+  ```sh
+    VexUF:Horus> av 
+  AV1 is enabled, AV2 is disabled, AV3 is enabled.
+  Provide an AV number (like `AV 1`) for more details.
+  Ok!
+  VexUF:Horus> av 2 enable 
+  AV2 is set to enabled.
+  Ok!
+  VexUF:Horus> av 2 
+  AV2 is enabled with the following rules:
+    Slow rule Disabled.
+    Fast rule Disabled.
+    On rule Disabled.
+  Ok!
+  VexUF:Horus> av 2 slow enable 
+  AV2 SLOW rule enabled.
+  Ok!
+  VexUF:Horus> av 2 slow 1000 2000 
+  AV2 SLOW rule set to Min: 1000, Max: 2000
+  Ok!
+  VexUF:Horus> av 2 fast enable 
+  AV2 FAST rule enabled.
+  Ok!
+  VexUF:Horus> av 2 fast 2001 3000 
+  AV2 FAST rule set to Min: 2001, Max: 3000
+  Ok!
+  VexUF:Horus> av 2
+  AV2 is enabled with the following rules:
+  Slow Rule Enabled. Min: 1000, Max: 2000
+  Fast Rule Enabled. Min: 2001, Max: 3000
+  On Rule Disabled.
+  Ok!
+  VexUF:Horus>
+  ```
+
+### TNC (Terminal Node Controller):
+_VexUF:Horus_ comes equipped with a serial interface to connect directly to a [[TNC (Terminal Node Controller)]] for use with communications between EOCs or Amateur Radio operators that can send a message to a remote station automatically when any of the [[Triggers]] is triggered, or on specific time alarms.
+
+- **Enabling or Disabling the TNC**:
+  
+  To enable or disable the TNC module, use the commands `TNC <enable|disable>`. You can also use `TNC` to get the status of the TNC.
+  ```sh
+  VexUF:Horus> tnc 
+  TNC is currently enabled, with the following configuration
+    Callsign  : AL0Y
+    Baud Rate : 9600
+  Ok!
+  VexUF:Horus> tnc disable 
+  TNC disabled
+  Ok!
+  VexUF:Horus> tnc enable  
+  TNC enabled
+  Ok!
+  VexUF:Horus>
+  ```
+
+- **Baud Rate**:
+  
+  To get the current Baud rate for the serial communication between VexUF:Horus and the TNC, use the command `TNC baud`. You can also use `TNC baud <baud_rate>` to set the new Baud rate.
+  _note_: Setting the baud rate takes effect immediately. Check your TNC's manual if you need to reset it as well.
+  _note_: Allowed Baud rates are: Allowed rates are: 300, 600, 1200, 4800, 9600, 19200, 57600, or 115200.
+  ```sh
+  VexUF:Horus> tnc baud 
+  Current Baud Rate: 115200
+  Ok!
+  VexUF:Horus> tnc baud 9600 
+  Baud rate set to: 9600
+  Ok!
+  VexUF:Horus> tnc baud 100  
+  Invalid baud rate.
+  Allowed rates are: 300, 600, 1200, 4800, 9600, 19200, 57600, or 115200.
+  No!
+  VexUF:Horus>
+  ```
+
+- **TNC Messages**:
+  
+  You can store up to 10 messages that the TNC module can send automatically when triggered. Each message can hold up to 64 characters. You can use those to convey a specific message based on a. given event.
+
+  To get a message, use the command `TNC message <n>` where <n> is the message number (a number between `0` and `9`). You can also use the command `TNC message <n> <message body>` to set a message.
+  ```sh
+  VexUF:Horus> tnc message 0                                                              
+  Message 0: temperature at location xyz is higher than the 75f threshold
+  Ok!
+  VexUF:Horus> tnc message 1  
+  Message 1: av1 voltage dropped below 12v.
+  Ok!
+  VexUF:Horus> tnc message 2 SD Card is full 
+  Message 2 set to: sd card is full
+  Ok!
+  VexUF:Horus>
+  ```
+
+- **TNC Messages**:
+  
+  You can also store up to 5 paths for the TNC to send the message through. Each path can hold up to 32 characters.
+
+  To get a message, use the command `TNC path <n>` where <n> is the path number (a number between `0` and `4`). You can also use the command `TNC path <n> <path body>` to set a path.
+  ```sh
+  VexUF:Horus> tnc path 0 
+  Path 0: W2TTT
+  Ok!
+  VexUF:Horus> tnc path 1 
+  Path 1: NJ2PC v N3UXK
+  Ok!
+  VexUF:Horus> tnc path 2 KD2MDV v W2TTT 
+  Path 2 set to: KD2MDV v W2TTT
+  Ok!
+  VexUF:Horus> 
+  ```
+
+### PWM (Pulse Width Modulation)
+_VexUF:Horus_ also comes with a [[PWM (Pulse Width Modulation)]] module that can control up to 2 lines.
+
+- **Get the PWM Status**:
+
+  To get the status of the PWM module, use the `PWM` command
+  ```sh
+  VexUF:Horus> pwm 
+  PWM1: Enabled - Default value: 800 (80.0% Duty cycle).
+  PWM2: Enabled - Default value: 0 (00.0% Duty Cycle).
+  Ok!
+  VexUF:Horus>
+  ```
+
+- **Enable or Disable a PWM**:
+  
+  To enable or disable a PWM line use the command `PWM <n> <enable|disable>` where `<n>` is the line number (`1`, or `2`).
+  ```sh
+  VexUF:Horus> pwm 1 enable 
+  PWM1 is set to Enabled
+  Ok!
+  VexUF:Horus> pwm 2 disable 
+  PWM2 is set to Disabled
+  Ok!
+  VexUF:Horus>
+  ```
+
+- **Set the default value**:
+  Set the default value (duty cycle) for the PWM using the command `PWM <n> value <duty_cycle>` where as `<n>` is the PWM line number, and the `<duty_cycle>` is a number between `0` and `1000` representing the duty cycle.
+  ```sh
+  VexUF:Horus> pwm 1 value 400 
+  PWM1 default value set to: 400
+  Ok!
+  VexUF:Horus> pwm 2 value 500 
+  Error: PWM2 is disabled.
+  No!
+  VexUF:Horus>
+  ```
+_note_: The default value is what the PWM initializes to when VexUF:Horus starts up, or resets. however, this changes once a new value to set using one of the [[Triggers]].
+
+### Saving the configurations
+To save the current configurations to the on-board memory and persist it after a restart of _VexUF:Horus_, use the command `Save`
+
+- **Saving
+  ```sh
+  VexUF:Horus> save 
+  Configuration saved.
+  Ok!
+  VexUF:Horus>
+  ```
+
+### Help
+  You can access the help for _VexUF:Horus_ at any moment using the command `Help` or `Help <command>`
+  ```sh
+  VexUF:Horus> help 
+  Available commands:
+    - info
+    - time
+    - temperature
+    - buzzer
+    - av
+    - tnc
+    - pwm
+    - save
+    - help
+  Use 'help <command>' for more information.
+  Ok!
+  VexUF:Horus> help av 
+  Help for 'av':
+  AV: Manage AV peripherals.
+    - Use 'AV' to show statuses of all AVs.
+    - Use 'AV <n>' where <n> is 1, 2, or 3 to get details about a specific AV.
+    - Use 'AV <n> <enable|disable>' to enable or disable a specific AV.
+    - Use 'AV <n> <slow|fast|on> <enable|disable>' to control LED blinking rules.
+    - Use 'AV <n> <slow|fast|on> <min> <max>' to set min and max values for blinking rules.
+  Ok!
+  VexUF:Horus>
+  ```
