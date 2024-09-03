@@ -140,3 +140,5 @@ VexUF:Horus has an on-board [[Buzzer]] (90db) that can be set to go off in condi
   VexUF:Horus> 
   ```
 
+### AV (Analog Voltages)
+_VexUF:Horus_ has three [[AVs (Analog voltage sensors)]] (named AV 1, AV2, and AV3), that when enabled, check the voltage of the power source connected to them (in a range of 0 to 30V). The read voltage can trigger a number of [[Triggers]], and can also set the status of the [[Indicators]] for such 
