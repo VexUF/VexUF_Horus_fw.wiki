@@ -20,3 +20,4 @@ Welcome to the VexUF_Horus_fw wiki!
     * [[FS Directories hierarchy]]
 * CLI: Command Line Interface
     * [[CLI: Command Line Interface Overview]]
+    * [[CLI: Command Line Interface   Technical aspects]]
