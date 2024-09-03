@@ -7,7 +7,7 @@ Welcome to the VexUF_Horus_fw wiki!
     * [[Actuators Overview]]
   * ADC
     * [[ADC Overview]]
-    * [[AVs (Analog voltage readers)]]
+    * [[AVs (Analog voltage sensors)]]
     * [[CPU temperature]] 
   * Configuration
     * [[ConfigurationsOverview]]
